@@ -116,6 +116,7 @@
     }
     .notes h2 { margin: 0; color: var(--text); font-weight: 650; }
     .notes p { margin: .5rem 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.7; }
+    .notes strong { color: var(--text); }
     @media (max-width: 48rem) {
       .notes { grid-template-columns: 1fr; gap: 1.25rem; }
     }
@@ -197,15 +198,16 @@
     <section class="notes" aria-label="关于评测">
       <section aria-labelledby="purpose">
         <h2 id="purpose">项目初衷</h2>
-        <p>用统一的算子任务和输入，比较不同开发方式在同一硬件上的实现正确性与稳态性能，为开发方式选择提供可复核的依据。</p>
+        <p>完成同一项算子任务，既可以调用框架现成的实现，也可以用专用工具编写内核。我们让不同开发方式在同一硬件上完成同一套任务，比较各自能交付多少正确实现，以及这些实现稳定运行时有多快。评测结果可作为实际开发中选择工具的依据。</p>
       </section>
       <section aria-labelledby="evaluation">
         <h2 id="evaluation">评估原理</h2>
-        <p>正确性校验、设备计时和评分均由框架按固定规则自动完成，判定只依据参考校验结果和实测耗时。每个用例以同组最快的有效耗时为参照，按预设权重汇总排名。编译和预热单独记录。</p>
+        <p><strong>测试都是客观，无人为主观介入。</strong></p>
+        <p>同一用例的各开发方式使用相同的输入、参考结果和验收标准。框架自动校验输出并测量稳定运行时的设备耗时，编译和预热单独记录。每个用例以同组最快的有效耗时为参照，按预设规则汇总为总分。GPU 和 NPU 分别排名。</p>
       </section>
       <section aria-labelledby="disclaimer">
         <h2 id="disclaimer">免责声明</h2>
-        <p>排名适用于本轮题集、硬件配置、软件环境和参评实现。实际应用表现随模型、负载和部署条件变化。</p>
+        <p>排名反映各开发方式在本轮题集、硬件配置、软件环境和实现版本下的表现。实际应用中的性能还受模型、输入规模和部署条件影响。工具和实现版本更新后，排名也可能改变。</p>
       </section>
     </section>
   </main>
